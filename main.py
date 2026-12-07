@@ -62,7 +62,8 @@ def ev(b):
   p=b[i]
   if p=='.':continue
   f,r=fr(i);me=1 if p in'bB'else-1;v=200 if p in'BW'else 100
-  sc+=(v+(r if p=='b'else 7-r)+(2 if f in(3,4)else 0))*me
+  c=(2 if f in(3,4)else 0)+(1 if r in(3,4)else 0)
+  sc+=(v+(r if p=='b'else 7-r)+c)*me
  return sc
 def nm(b,me,d,a,bet):
  if d==0:return ev(b)*(1 if me=='b'else-1)
@@ -76,7 +77,7 @@ def nm(b,me,d,a,bet):
   if v>a:a=v
   if a>=bet:break
  return best
-def cs(b,me,d=4):
+def cs(b,me,d=8):
  mvs=gen(b,me)
  if not mvs:return None
  bv=-I;bs=None
